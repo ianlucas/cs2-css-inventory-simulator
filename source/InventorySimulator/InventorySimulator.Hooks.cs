@@ -67,6 +67,14 @@ public partial class InventorySimulator
         return HookResult.Continue;
     }
 
+    public HookResult OnSetWearablesPost(DynamicHook hook)
+    {
+        var pawn = hook.GetParam<CCSPlayer_ItemServices>(0).Pawn.Value?.As<CCSPlayerPawn>();
+        if (pawn?.IsValid == true)
+            pawn.SyncGlovesBodygroup();
+        return HookResult.Continue;
+    }
+
     public HookResult GetItemInLoadout(DynamicHook hook)
     {
         var team = hook.GetParam<int>(1);
