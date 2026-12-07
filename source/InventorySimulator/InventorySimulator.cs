@@ -32,6 +32,7 @@ public partial class InventorySimulator : BasePlugin
         RegisterEventHandler<EventPlayerDisconnect>(OnPlayerDisconnect, HookMode.Post);
         VirtualFunctions.GiveNamedItemFunc.Hook(OnGiveNamedItemPre, HookMode.Pre);
         Natives.CCSPlayerInventory_GetItemInLoadout.Hook(GetItemInLoadout, HookMode.Post);
+        Natives.CCSPlayer_ItemServices_SetWearables.Hook(OnSetWearablesPost, HookMode.Post);
         ConVars.File.ValueChanged += OnFileChanged;
         ConVars.IsRequireInventory.ValueChanged += OnIsRequireInventoryChanged;
         ConVars.IsSprayOnUse.ValueChanged += OnIsSprayOnUseChanged;
@@ -151,6 +152,7 @@ public partial class InventorySimulator : BasePlugin
     {
         VirtualFunctions.GiveNamedItemFunc.Unhook(OnGiveNamedItemPre, HookMode.Pre);
         Natives.CCSPlayerInventory_GetItemInLoadout.Unhook(GetItemInLoadout, HookMode.Post);
+        Natives.CCSPlayer_ItemServices_SetWearables.Unhook(OnSetWearablesPost, HookMode.Post);
         OnIsRequireInventoryChanged(null, false);
         OnIsSprayOnUseChanged(null, false);
         OnIsPetImmortalChanged(null, false);

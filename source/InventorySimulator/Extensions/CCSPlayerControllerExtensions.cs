@@ -121,9 +121,6 @@ public static class CCSPlayerControllerExtensions
             {
                 if (!self.IsValid)
                     return;
-                var gloves = self.GetState()
-                    .Inventory?.GetGloves(self.TeamNum, ConVars.IsFallbackTeam.Value);
-                self.PlayerPawn.Value?.RefreshGloves(gloves != null);
                 self.RespawnPet();
             });
         }
@@ -189,7 +186,7 @@ public static class CCSPlayerControllerExtensions
                     "SetBodygroup",
                     value: $"defusekit,{(itemServices.HasDefuser ? 1 : 0)}"
                 );
-            pawn.RefreshGloves(inventory.GetGloves(teamNum, ConVars.IsFallbackTeam.Value) != null);
+            pawn.RefreshGloves();
         }
 
         public void RegiveGloves(PlayerInventory inventory, PlayerInventory? oldInventory)
@@ -203,7 +200,7 @@ public static class CCSPlayerControllerExtensions
             var oldItem = oldInventory?.GetGloves(teamNum, isFallbackTeam);
             if (oldItem == item)
                 return;
-            pawn.RefreshGloves(item != null);
+            pawn.RefreshGloves();
         }
 
         public void RegivePet(PlayerInventory inventory, PlayerInventory? oldInventory)

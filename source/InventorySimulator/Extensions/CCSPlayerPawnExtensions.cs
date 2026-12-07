@@ -3,7 +3,6 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-using CounterStrikeSharp.API;
 using CounterStrikeSharp.API.Core;
 
 namespace InventorySimulator;
@@ -28,19 +27,17 @@ public static class CCSPlayerPawnExtensions
             Natives.CCSPlayerPawn_SetModelFromClass.Invoke(self.Handle);
         }
 
-        public void RefreshGloves(bool hasGloves)
+        public void RefreshGloves()
         {
-            self.AcceptInput("SetBodygroup", value: "first_or_third_person,0");
-            Server.NextWorldUpdate(() =>
-            {
-                if (!self.IsValid)
-                    return;
-                self.ItemServices?.As<CCSPlayer_ItemServices>().UpdateWearables();
-                if (!hasGloves)
-                    return;
-                self.EconGlovesChanged++;
-                Utilities.SetStateChanged(self, "CCSPlayerPawn", "m_nEconGlovesChanged");
-            });
+            self.ItemServices?.As<CCSPlayer_ItemServices>().UpdateWearables();
+        }
+
+        public void SyncGlovesBodygroup()
+        {
+            self.AcceptInput(
+                "SetBodygroup",
+                value: $"first_or_third_person,{(self.EconGloves.Initialized ? 1 : 0)}"
+            );
         }
     }
 }
