@@ -67,7 +67,7 @@ public partial class InventorySimulator
         return HookResult.Continue;
     }
 
-    public HookResult OnSetWearablesPost(DynamicHook hook)
+    public HookResult OnGiveDefaultWearablesPost(DynamicHook hook)
     {
         var pawn = hook.GetParam<CCSPlayer_ItemServices>(0).Pawn.Value?.As<CCSPlayerPawn>();
         if (pawn?.IsValid == true)
@@ -75,7 +75,7 @@ public partial class InventorySimulator
         return HookResult.Continue;
     }
 
-    public HookResult GetItemInLoadout(DynamicHook hook)
+    public HookResult OnGetItemInLoadoutPost(DynamicHook hook)
     {
         var team = hook.GetParam<int>(1);
         var slot = hook.GetParam<int>(2);
@@ -134,7 +134,7 @@ public partial class InventorySimulator
         return HookResult.Continue;
     }
 
-    public HookResult OnChickenManagerServerGamePostSimulate(DynamicHook hook)
+    public HookResult OnServerGamePostSimulatePost(DynamicHook hook)
     {
         if (
             !ConVars.IsPetFreeRoam.Value

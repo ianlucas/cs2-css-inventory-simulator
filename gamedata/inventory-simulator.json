@@ -62,7 +62,7 @@
       "linux": "31 C0 83 7F ? ? 75 ? 48 8B 47 ? 48 89 C7"
     }
   },
-  "CCSPlayer_ItemServices::SetWearables": {
+  "CCSPlayer_ItemServices::GiveDefaultWearables": {
     "signatures": {
       "library": "server",
       "windows": "40 55 56 48 83 EC ? 48 83 79",
@@ -116,13 +116,13 @@
       "linux": 104
     }
   },
-  "CGCClientSharedObjectCache::m_Owner": {
+  "CGCClientSharedObjectCache::m_IDOwner": {
     "offsets": {
       "windows": 40,
       "linux": 40
     }
   },
-  "CCSPlayerController_InventoryServices::m_pInventory": {
+  "CCSPlayerController_InventoryServices::m_Inventory": {
     "offsets": {
       "linux": 4,
       "windows": 4
