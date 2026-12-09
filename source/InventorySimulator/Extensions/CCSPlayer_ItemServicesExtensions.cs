@@ -19,9 +19,9 @@ public static class CCSPlayer_ItemServicesExtensions
                 : null;
         }
 
-        public void UpdateWearables()
+        public void GiveDefaultWearables()
         {
-            Natives.CCSPlayer_ItemServices_SetWearables.Invoke(self.Handle);
+            Natives.CCSPlayer_ItemServices_GiveDefaultWearables.Invoke(self.Handle);
         }
     }
 }

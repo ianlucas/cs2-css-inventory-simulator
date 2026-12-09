@@ -31,8 +31,11 @@ public partial class InventorySimulator : BasePlugin
         RegisterEventHandler<EventRoundMvp>(OnRoundMvpPre);
         RegisterEventHandler<EventPlayerDisconnect>(OnPlayerDisconnect, HookMode.Post);
         VirtualFunctions.GiveNamedItemFunc.Hook(OnGiveNamedItemPre, HookMode.Pre);
-        Natives.CCSPlayerInventory_GetItemInLoadout.Hook(GetItemInLoadout, HookMode.Post);
-        Natives.CCSPlayer_ItemServices_SetWearables.Hook(OnSetWearablesPost, HookMode.Post);
+        Natives.CCSPlayerInventory_GetItemInLoadout.Hook(OnGetItemInLoadoutPost, HookMode.Post);
+        Natives.CCSPlayer_ItemServices_GiveDefaultWearables.Hook(
+            OnGiveDefaultWearablesPost,
+            HookMode.Post
+        );
         ConVars.File.ValueChanged += OnFileChanged;
         ConVars.IsRequireInventory.ValueChanged += OnIsRequireInventoryChanged;
         ConVars.IsSprayOnUse.ValueChanged += OnIsSprayOnUseChanged;
@@ -137,12 +140,12 @@ public partial class InventorySimulator : BasePlugin
             return;
         if (value)
             Natives.CCSChickenManager_ServerGamePostSimulate.Hook(
-                OnChickenManagerServerGamePostSimulate,
+                OnServerGamePostSimulatePost,
                 HookMode.Post
             );
         else
             Natives.CCSChickenManager_ServerGamePostSimulate.Unhook(
-                OnChickenManagerServerGamePostSimulate,
+                OnServerGamePostSimulatePost,
                 HookMode.Post
             );
         _isChickenManagerPostSimulateHooked = value;
@@ -151,8 +154,11 @@ public partial class InventorySimulator : BasePlugin
     public override void Unload(bool hotReload)
     {
         VirtualFunctions.GiveNamedItemFunc.Unhook(OnGiveNamedItemPre, HookMode.Pre);
-        Natives.CCSPlayerInventory_GetItemInLoadout.Unhook(GetItemInLoadout, HookMode.Post);
-        Natives.CCSPlayer_ItemServices_SetWearables.Unhook(OnSetWearablesPost, HookMode.Post);
+        Natives.CCSPlayerInventory_GetItemInLoadout.Unhook(OnGetItemInLoadoutPost, HookMode.Post);
+        Natives.CCSPlayer_ItemServices_GiveDefaultWearables.Unhook(
+            OnGiveDefaultWearablesPost,
+            HookMode.Post
+        );
         OnIsRequireInventoryChanged(null, false);
         OnIsSprayOnUseChanged(null, false);
         OnIsPetImmortalChanged(null, false);

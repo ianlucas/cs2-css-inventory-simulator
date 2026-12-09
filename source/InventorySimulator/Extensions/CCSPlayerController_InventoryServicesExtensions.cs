@@ -12,6 +12,6 @@ public static class CCSPlayerController_InventoryServicesExtensions
     extension(CCSPlayerController_InventoryServices self)
     {
         public CCSPlayerInventory Inventory =>
-            new(self.Handle + Natives.CCSPlayerController_InventoryServices_m_pInventory);
+            new(self.Handle + Natives.CCSPlayerController_InventoryServices_m_Inventory);
     }
 }

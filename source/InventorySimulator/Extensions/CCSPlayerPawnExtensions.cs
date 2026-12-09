@@ -29,7 +29,7 @@ public static class CCSPlayerPawnExtensions
 
         public void RefreshGloves()
         {
-            self.ItemServices?.As<CCSPlayer_ItemServices>().UpdateWearables();
+            self.ItemServices?.As<CCSPlayer_ItemServices>().GiveDefaultWearables();
         }
 
         public void SyncGlovesBodygroup()
